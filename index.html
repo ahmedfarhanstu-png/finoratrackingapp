@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Finora — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Finora home">
+        <span class="brand-mark">f</span><span>finora</span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">⇄</span> Transactions</a>
+        <a class="nav-link" href="#analytics"><span class="nav-icon">▥</span> Analytics</a>
+      </nav>
+      <div class="side-label category-label">YOUR CATEGORIES</div>
+      <div class="category-nav">
+        <span><i class="dot food"></i> Food & dining</span>
+        <span><i class="dot transport"></i> Transport</span>
+        <span><i class="dot shopping"></i> Shopping</span>
+        <span><i class="dot bills"></i> Bills</span>
+        <span><i class="dot income"></i> Salary</span>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Keep track of today to feel better about tomorrow.</p>
+        </div>
+        <button class="nav-link theme-button" id="themeToggle"><span class="nav-icon">◐</span> <span id="themeText">Dark mode</span></button>
+        <div class="profile"><div class="avatar">A</div><div><strong>My Wallet</strong><small>Personal account</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search transactions..." /></label>
+          <button class="icon-button" id="todayButton" title="Go to today's date">▦</button>
+          <div class="avatar top-avatar">A</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="muted">Your money, made clearer.</p><h2>Good morning <span class="wave">✳</span></h2></div>
+        <button class="primary-button" id="openAdd"><span>＋</span> Add transaction</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Account summary">
+        <article class="summary-card balance-card">
+          <div class="card-top"><span class="card-label">Total balance</span><span class="card-symbol">↗</span></div>
+          <div class="amount" id="balanceTotal">PKR 0.00</div>
+          <div class="card-foot"><span class="status-pill positive">● Your current balance</span><span class="muted tiny">Across all entries</span></div>
+          <div class="balance-decoration"></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span class="card-label">Total income</span><span class="card-symbol green">↙</span></div>
+          <div class="amount" id="incomeTotal">PKR 0.00</div>
+          <div class="card-foot"><span class="status-pill positive">＋ Money in</span><span class="muted tiny" id="incomeCount">0 entries</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span class="card-label">Total expenses</span><span class="card-symbol coral">↗</span></div>
+          <div class="amount" id="expenseTotal">PKR 0.00</div>
+          <div class="card-foot"><span class="status-pill negative">− Money out</span><span class="muted tiny" id="expenseCount">0 entries</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel" id="analytics">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR SPENDING</div><h3>Expenses by category</h3></div><span class="period-tag">All time <span>⌄</span></span></div>
+          <div class="chart-layout">
+            <div class="donut-wrap"><canvas id="categoryChart" width="230" height="230" aria-label="Expenses by category chart"></canvas><div class="donut-center"><strong id="chartTotal">0</strong><span>Total spent</span></div></div>
+            <div class="legend" id="chartLegend"><div class="empty-chart">Add expenses to see your spending breakdown.</div></div>
+          </div>
+        </article>
+        <article class="panel insight-panel">
+          <div class="panel-heading"><div><div class="eyebrow">A QUICK LOOK</div><h3>Money snapshot</h3></div><span class="sparkle">✦</span></div>
+          <div class="snapshot">
+            <div class="snapshot-row"><span>Income entries</span><strong id="snapshotIncome">0</strong></div>
+            <div class="snapshot-row"><span>Expense entries</span><strong id="snapshotExpense">0</strong></div>
+            <div class="snapshot-row"><span>Average expense</span><strong id="averageExpense">PKR 0</strong></div>
+          </div>
+          <div class="insight-note"><span>✧</span><p id="insightText">Your spending insights will appear here as you add transactions.</p></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h3>Recent transactions</h3></div><div class="filter-actions"><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select><select id="typeFilter" aria-label="Filter by type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="right">AMOUNT</th><th></th></tr></thead>
+            <tbody id="transactionList"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">↗</div><strong>No transactions yet</strong><p>Add your first income or expense to get started.</p><button class="text-button" id="emptyAdd">＋ Add transaction</button></div>
+        </div>
+        <div class="table-footer"><span id="entryCount">Showing 0 transactions</span><span>Saved automatically on this device <i class="saved-dot"></i></span></div>
+      </section>
+      <footer>Made for a clearer view of your money <span>·</span> Finora</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">TRANSACTION DETAILS</div><h3 id="modalTitle">Add transaction</h3></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="transactionForm">
+        <input type="hidden" id="entryId" />
+        <label class="field-label">Transaction type</label>
+        <div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>− Expense</span></label><label><input type="radio" name="type" value="income"><span>＋ Income</span></label></div>
+        <label class="field-label" for="titleInput">Title</label><input class="form-control" id="titleInput" maxlength="60" placeholder="e.g. Grocery shopping" required />
+        <div class="form-row"><div><label class="field-label" for="amountInput">Amount (PKR)</label><input class="form-control" id="amountInput" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div><div><label class="field-label" for="dateInput">Date</label><input class="form-control" id="dateInput" type="date" required /></div></div>
+        <label class="field-label" for="categoryInput">Category</label><select class="form-control" id="categoryInput" required></select>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save transaction</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
